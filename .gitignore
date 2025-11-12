@@ -1,0 +1,16 @@
+build/
+node_modules/
+prebuilds/
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.clang-format
+.clang-tidy
+.valgrind.supp
+compile_commands.json
+package-lock.json
+.npmrc

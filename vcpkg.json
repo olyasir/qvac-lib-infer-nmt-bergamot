@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "qvac-lib-infer-bergamot",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "qvac-lib-inference-addon-cpp",
+    "qvac-lint-cpp"
+  ],
+  "features": {
+    "tests": {
+      "description": "Build tests",
+      "dependencies": [
+        "gtest"
+      ]
+    }
+  }
+}

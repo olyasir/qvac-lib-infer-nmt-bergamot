@@ -1,0 +1,38 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1234567..abcdefg 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -27,8 +27,20 @@ if(EXISTS ${VCPKG_INSTALLED_PATH}/tools/qvac-lint-cpp/hooks/pre-commit)
+                  ${CMAKE_CURRENT_SOURCE_DIR}/.git/hooks/pre-commit COPYONLY)
+ endif()
+ 
+-set(CMAKE_CXX_STANDARD 20)
++# Required for Android builds
++if(ANDROID)
++  # Use C++17 for Android to avoid std::result_of removal in C++20
++  set(CMAKE_CXX_STANDARD 17)
++  # Android has pthreads built into Bionic libc, so no separate pthread library needed
++  set(CMAKE_THREAD_LIBS_INIT "")
++  set(CMAKE_HAVE_THREADS_LIBRARY 1)
++  set(CMAKE_USE_WIN32_THREADS_INIT 0)
++  set(CMAKE_USE_PTHREADS_INIT 1)
++  set(THREADS_PREFER_PTHREAD_FLAG OFF)
++else()
++  set(CMAKE_CXX_STANDARD 20)
++endif()
++
+ set(CMAKE_CXX_EXTENSIONS OFF)
+ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+@@ -56,6 +68,11 @@ set(COMPILE_TESTS OFF CACHE BOOL "Compile bergamot-tests" FORCE)
+ set(COMPILE_UNIT_TESTS OFF CACHE BOOL "Compile unit tests" FORCE)
+ set(GIT_SUBMODULE ON CACHE BOOL "Check submodules during build" FORCE)
+ 
++# Don't use -march=native for Android cross-compilation
++if(ANDROID)
++  set(BUILD_ARCH "armv8-a" CACHE STRING "Compile for ARMv8-A architecture" FORCE)
++endif()
++
+ # Add bergamot-translator
+ add_subdirectory(third-party/bergamot-translator EXCLUDE_FROM_ALL)
+ 

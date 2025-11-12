@@ -1,0 +1,17 @@
+{
+  "default-registry": {
+    "kind": "git",
+    "baseline": "e66d7bef4ae587ff4585603140fdef8dc83e5462",
+    "repository": "git@github.com:tetherto/qvac-registry-vcpkg.git"
+  },
+  "registries": [
+    {
+      "kind": "git",
+      "baseline": "8c901fe2b0e69a542d02810d4089505fd0c480d8",
+      "repository": "https://github.com/microsoft/vcpkg",
+      "packages": [
+        "gtest"
+      ]
+    }
+  ]
+}
